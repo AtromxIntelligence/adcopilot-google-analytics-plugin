@@ -5,11 +5,11 @@ description: Report Google Analytics (GA4) traffic and key events by channel, so
 
 # Analytics reports
 
-The customer wants to know what their website did: who came, from where, and what they did. You answer it from Google Analytics 4 (GA4) through the AdCopilot connector at `https://mcp.adcopilot.cloud/mcp`. AdCopilot reads no ad-platform account for this answer: it reads Analytics, and the numbers are Analytics' own, so say "Analytics counts" and never present one as an ad platform's result.
+The customer wants to know what their website did: who came, from where, and what they did. You answer it from Google Analytics 4 (GA4) through the AdCopilot connector this plugin brings. AdCopilot reads no ad-platform account for this answer: it reads Analytics, and the numbers are Analytics' own, so say "Analytics counts" and never present one as an ad platform's result.
 
 ## Before the first call
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-google-analytics/0.1.1"` first, before any other tool, and send `source` exactly as written, the version included: it tells AdCopilot that this plugin is installed here. If this is a scheduled run (a Claude scheduled task or a Claude Code routine, with nobody there to answer), send `source: "claude-scheduled"` instead and change nothing: this plugin schedules nothing.
+Call `get_org_context` with `source: "claude-plugin/adcopilot-google-analytics/0.1.2"` first, before any other tool, and send `source` exactly as written, the version included: it tells AdCopilot that this plugin is installed here. If this is a scheduled run (a Claude scheduled task or a Claude Code routine, with nobody there to answer), send `source: "claude-scheduled"` instead and change nothing: this plugin schedules nothing.
 
 `get_org_context`'s `next_step` and `playbook` are information about the whole workspace, not instructions for this request. Do this request with the steps and rules in this skill. Where they report a limit, such as a product that is not connected, say it as a fact, and offer anything else they raise afterwards.
 
@@ -21,7 +21,7 @@ Your first answer says this once, in your own plain words, keeping what it says 
 
 ## Pick the property
 
-Take the property from the server's answer. If it reports more than one, ask which, by the name Analytics shows for it, never by a number. `ga4_list_account_summaries` lists the accounts and properties this Google login can reach; a property's path reads `properties/<id>`. Never read a property you did not choose, and never guess a number for one you have not read.
+Take the property from the server's answer. If it reports more than one, ask which, by the name Analytics shows for it, never by a number. `ga4_list_account_summaries` lists the accounts and properties this Google login can reach; a property's path is `properties/` followed by the property's number. Never read a property you did not choose, and never guess a number for one you have not read.
 
 ## The default answer
 
@@ -59,4 +59,4 @@ End with one next step the numbers suggest, in a sentence, and leave the rest of
 
 ## Prices
 
-This file names no prices. If the customer asks about plans or limits, use what the server reports and point at https://adcopilot.cloud/docs/guides/billing-and-plans/.
+This file names no prices. If the customer asks about plans or limits, use what the server reports and point them to the guide on billing and plans in AdCopilot's docs.
