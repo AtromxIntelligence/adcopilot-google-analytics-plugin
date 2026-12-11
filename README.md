@@ -88,6 +88,10 @@ To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
 
+**0.1.2 (2026-12-11)**
+
+The skills and the `setup` command now name AdCopilot's pages in words instead of giving web addresses, and `setup` describes Claude Code's MCP menu and a connector added by hand in plain words. What the plugin does, and the connector it brings, are unchanged.
+
 **0.1.1 (2026-11-06)**
 
 The plugin folder now holds only the files Claude loads. In Claude Code, `setup` now tells a copy of the connector added by hand from the plugin's own by the names of its tools, and points to AdCopilot's steps for removing it. The plugin's support link is now AdCopilot's contact page, and Support says where to report a security problem. The line about deleting now names what it covers: nothing in Analytics or Tag Manager is ever deleted.
