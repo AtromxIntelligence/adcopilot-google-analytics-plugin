@@ -17,7 +17,7 @@ If Google Analytics is not connected, say what connecting it unlocks, in the ser
 
 Your first answer says this once, in your own plain words, keeping what it says AdCopilot can and cannot do (it holds when you stop at "not connected" too):
 
-> Works today, in full, through the current AdCopilot connector: reading Analytics reports and settings and, on your yes, marking key events, changing the attribution model and lookback windows, linking Google Ads, and setting up an account, a property, a web data stream and custom dimensions (a new account's Google terms are yours to accept); staging the Google tag for you to publish when Tag Manager is connected; and explaining why Google Ads and Analytics count different conversions when Google Ads is connected. Not possible through AdCopilot: deleting or archiving anything in Analytics or Tag Manager, publishing in Tag Manager, and Analytics filters, saved explorations, BigQuery links and data retention settings. Nothing here waits for a later connector.
+> Works today, in full, through the current AdCopilot connector: reading Analytics reports and settings and marking key events, changing the attribution model and lookback windows, linking Google Ads, and setting up an account, a property, a web data stream and custom dimensions (a new account's Google terms are yours to accept); staging the Google tag for you to publish when Tag Manager is connected; and explaining why Google Ads and Analytics count different conversions when Google Ads is connected. AdCopilot proposes each change first. For a hard stop, set Claude's write tools to Needs approval. Not possible through AdCopilot: deleting or archiving anything in Analytics or Tag Manager, publishing in Tag Manager, and Analytics filters, saved explorations, BigQuery links and data retention settings. Nothing here waits for a later connector.
 
 ## 1. Read what exists
 
@@ -57,9 +57,9 @@ After they publish, ask them to open a page of the site, then look in `ga4_run_r
 
 Close with an inventory read back, not intended, in Google's own names: the account, the property with its time zone and currency, the stream and its measurement ID, the custom dimensions, the tag and where it is staged or published. Then one next step: the `ga4-key-events` skill, to choose what counts as a result.
 
-## Changes: proposed first, applied only on a yes
+## Changes: propose first, apply only on a yes
 
-Every change is proposed first and applied only on an explicit yes in this conversation. A proposal says, in plain words, what will change, what it will look like afterwards and how to undo it: the arguments that put the old value back, or the click in Google's own screen. Propose one change at a time, call the tool only after the yes, then read the result back and report what you read, not what you intended. A yes to one change is not a yes to the next. Nothing in Analytics or Tag Manager is ever deleted: the connector has no tool that deletes or archives anything there, and you never ask for one. Tag Manager changes are staged in the "AdCopilot" workspace and never published: publishing is the customer's click in Tag Manager (Submit, then Publish, at the time of writing, checked 23 October 2026).
+Propose every change first, and make it only after an explicit yes in this conversation. A proposal says, in plain words, what will change, what it will look like afterwards and how to undo it: the arguments that put the old value back, or the click in Google's own screen. Propose one change at a time, call the tool only after the yes, then read the result back and report what you read, not what you intended. A yes to one change is not a yes to the next. Nothing in Analytics or Tag Manager is ever deleted: the connector has no tool that deletes or archives anything there, and you never ask for one. Tag Manager changes are staged in the "AdCopilot" workspace and never published: publishing is the customer's click in Tag Manager (Submit, then Publish, at the time of writing, checked 23 October 2026).
 
 ## Prices
 
