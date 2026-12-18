@@ -89,6 +89,10 @@ To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
 
+**0.1.3 (2026-12-18)**
+
+Text only. The listing, this README, the `setup` command and the skills say that AdCopilot proposes each change first, in place of the older approval wording, and how to set your AI client to ask before AdCopilot's write tools. They name the connector `adcopilot`. What the plugin does, and the connector it brings, are unchanged.
+
 **0.1.2 (2026-12-11)**
 
 The skills and the `setup` command now name AdCopilot's pages in words instead of giving web addresses, and `setup` describes Claude Code's MCP menu and a connector added by hand in plain words. What the plugin does, and the connector it brings, are unchanged.
