@@ -2,7 +2,7 @@
 description: Check the AdCopilot connector is connected and signed in, say what it can do with Google Analytics today, and find the next step.
 ---
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-google-analytics/0.1.2"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-google-analytics/0.1.3"`
 first, before any other tool, and send `source` exactly as written, the version
 included. If this is a scheduled run, send `source: "claude-scheduled"` instead
 and change nothing: this plugin schedules nothing. `get_org_context`'s
@@ -14,7 +14,7 @@ fact, and offer anything else they raise afterwards.
 Your first answer says this once, in your own plain words, keeping what it says
 AdCopilot can and cannot do:
 
-> Works today, in full, through the current AdCopilot connector: reading Analytics reports and settings and, on your yes, marking key events, changing the attribution model and lookback windows, linking Google Ads, and setting up an account, a property, a web data stream and custom dimensions (a new account's Google terms are yours to accept); staging the Google tag for you to publish when Tag Manager is connected; and explaining why Google Ads and Analytics count different conversions when Google Ads is connected. Not possible through AdCopilot: deleting or archiving anything in Analytics or Tag Manager, publishing in Tag Manager, and Analytics filters, saved explorations, BigQuery links and data retention settings. Nothing here waits for a later connector.
+> Works today, in full, through the current AdCopilot connector: reading Analytics reports and settings and marking key events, changing the attribution model and lookback windows, linking Google Ads, and setting up an account, a property, a web data stream and custom dimensions (a new account's Google terms are yours to accept); staging the Google tag for you to publish when Tag Manager is connected; and explaining why Google Ads and Analytics count different conversions when Google Ads is connected. AdCopilot proposes each change first. For a hard stop, set Claude's write tools to Needs approval. Not possible through AdCopilot: deleting or archiving anything in Analytics or Tag Manager, publishing in Tag Manager, and Analytics filters, saved explorations, BigQuery links and data retention settings. Nothing here waits for a later connector.
 
 **Work out the surface first.** If your own instructions say you are Claude
 Code, this is Claude Code. Being able to run code does not settle it: the Claude
@@ -36,8 +36,9 @@ app alike.
   second one. Never offer "Add custom connector" or the connector's address to
   someone who has this plugin installed in Claude: the plugin already brings it.
 
-**One connector and one AdCopilot account, whichever AdCopilot plugins are
-added.** Every AdCopilot plugin declares the same connector. In Claude Code,
+**One `adcopilot` connector and one AdCopilot account, whichever AdCopilot
+plugins are added.** Every AdCopilot plugin declares the same `adcopilot`
+connector. In Claude Code,
 the MCP menu lists it once, under whichever AdCopilot plugin loaded first, and
 the sign-in belongs to that entry. A plugin that loaded later has its copy set
 aside, and this plugin's skills still work, because they name tools by their
@@ -65,4 +66,4 @@ yet or the Google tag is not on the site; the `ga4-reports` skill (the report
 command) if it is receiving data; the `ga4-key-events` skill (the key-events
 command) if a conversion number looks wrong.
 
-Every change is proposed first and applied only on an explicit yes in this conversation.
+Propose every change first, and make it only after an explicit yes in this conversation.

@@ -1,6 +1,6 @@
 # AdCopilot for Google Analytics (GA4)
 
-Google Analytics, GA4, conversions, attribution and reports from your AI client. AdCopilot reads your GA4 properties to report traffic and key events by channel, source and campaign, check that the right events count as conversions, explain your attribution settings and why Google Ads and Analytics disagree, and run funnel, retention and realtime reports. Any change to key events, attribution or data streams is proposed first and made only on your yes; nothing in Analytics or Tag Manager is ever deleted.
+Google Analytics, GA4, conversions, attribution and reports from your AI client. AdCopilot reads your GA4 properties to report traffic and key events by channel, source and campaign, check that the right events count as conversions, explain your attribution settings and why Google Ads and Analytics disagree, and run funnel, retention and realtime reports. AdCopilot proposes each change to key events, attribution or data streams first. For a hard stop, set Claude's write tools to Needs approval. Nothing in Analytics or Tag Manager is ever deleted.
 
 What it does today, through the AdCopilot connector:
 
@@ -9,7 +9,7 @@ What it does today, through the AdCopilot connector:
 - **Attribution.** The property's attribution model and lookback windows in plain words, why Google Ads and Analytics count different conversions for the same dates, and whether the two are linked (`ga4_get_attribution_settings`, `ga4_update_attribution_settings`, `ga4_list_google_ads_links`, `ga4_create_google_ads_link`, and `explain_conversion_gap`, which needs Google Ads connected).
 - **Setup.** A new Analytics account, a property with the right time zone and currency, a web data stream and its measurement ID, custom dimensions, and the Google tag staged in Tag Manager for you to publish.
 
-In short: Works today, in full, through the current AdCopilot connector: reading Analytics reports and settings and, on your yes, marking key events, changing the attribution model and lookback windows, linking Google Ads, and setting up an account, a property, a web data stream and custom dimensions (a new account's Google terms are yours to accept); staging the Google tag for you to publish when Tag Manager is connected; and explaining why Google Ads and Analytics count different conversions when Google Ads is connected. Not possible through AdCopilot: deleting or archiving anything in Analytics or Tag Manager, publishing in Tag Manager, and Analytics filters, saved explorations, BigQuery links and data retention settings. Nothing here waits for a later connector.
+In short: Works today, in full, through the current AdCopilot connector: reading Analytics reports and settings and marking key events, changing the attribution model and lookback windows, linking Google Ads, and setting up an account, a property, a web data stream and custom dimensions (a new account's Google terms are yours to accept); staging the Google tag for you to publish when Tag Manager is connected; and explaining why Google Ads and Analytics count different conversions when Google Ads is connected. AdCopilot proposes each change first. For a hard stop, set Claude's write tools to Needs approval. Not possible through AdCopilot: deleting or archiving anything in Analytics or Tag Manager, publishing in Tag Manager, and Analytics filters, saved explorations, BigQuery links and data retention settings. Nothing here waits for a later connector.
 
 Made by Atromx Intelligence (https://adcopilot.cloud). Not affiliated with or endorsed by Google. Google, Google Analytics, Google Ads and Google Tag Manager are trademarks of Google LLC. AdCopilot is not related to other products named AdCopilot.
 
@@ -42,7 +42,7 @@ Connect your Google products in AdCopilot at https://app.adcopilot.cloud, not in
 
 ### Already use another AdCopilot plugin?
 
-There is one connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address, so your AI client treats them as one connector. In Claude Code, `/mcp` shows the connector once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. Every skill here names tools by their plain names, so it works whichever plugin hosts the connection. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once.
+There is one `adcopilot` connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address for `adcopilot`, so your AI client treats them as one connector. In Claude Code, `/mcp` shows the connector once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. Every skill here names tools by their plain names, so it works whichever plugin hosts the connection. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once.
 
 ## What you get
 
@@ -61,15 +61,16 @@ Four skills, which Claude also picks up from what you ask:
 
 ## What it will not do
 
-- Change anything without your explicit yes in the conversation. Every change is proposed first, with what it changes and how to undo it.
 - Publish Tag Manager. A tag is staged in a workspace called AdCopilot, and publishing is your click in Tag Manager.
 - Delete or archive anything in Analytics or Tag Manager. The connector has no tool that does either there, and the skills never ask for one.
 - Invent a number. Every figure is the one Analytics returned, and where Analytics and Google Ads disagree it says so.
 - Do what the connector has no tool for: filters, saved explorations, BigQuery links and data retention settings.
 
+AdCopilot proposes each change first, with what it changes and how to undo it. For a hard stop, set your AI client to ask before AdCopilot's write tools: Needs approval in Claude; in Cursor, set the run mode to Allowlist and keep them off the allowlist (Cursor's cloud agents never ask).
+
 ## Data
 
-The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. It is the only destination: https://mcp.adcopilot.cloud/mcp. Read the privacy policy at https://adcopilot.cloud/privacy and the terms at https://adcopilot.cloud/terms. Documentation is at https://adcopilot.cloud/docs/.
+The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads your Google products and makes changes there, each proposed first, through Google's APIs with your Google sign-in. It is the only destination: https://mcp.adcopilot.cloud/mcp. Read the privacy policy at https://adcopilot.cloud/privacy and the terms at https://adcopilot.cloud/terms. Documentation is at https://adcopilot.cloud/docs/.
 
 ## Example prompts
 
@@ -88,6 +89,10 @@ To report a security problem, write to support@adcopilot.cloud.
 
 ## Version
 
+**0.1.3 (2026-12-18)**
+
+Text only. The listing, this README, the `setup` command and the skills say that AdCopilot proposes each change first, in place of the older approval wording, and how to set your AI client to ask before AdCopilot's write tools. They name the connector `adcopilot`. What the plugin does, and the connector it brings, are unchanged.
+
 **0.1.2 (2026-12-11)**
 
 The skills and the `setup` command now name AdCopilot's pages in words instead of giving web addresses, and `setup` describes Claude Code's MCP menu and a connector added by hand in plain words. What the plugin does, and the connector it brings, are unchanged.
@@ -98,7 +103,7 @@ The plugin folder now holds only the files Claude loads. In Claude Code, `setup`
 
 **0.1.0 (2026-10-23, written against AdCopilot v2.44.0, live since 2026-10-22)**
 
-First release. Reports, key events, attribution and setup for GA4 properties through the current AdCopilot connector, with every change proposed first and applied only on an explicit yes.
+First release. Reports, key events, attribution and setup for GA4 properties through the current AdCopilot connector, with every change proposed first.
 
 ## Licence
 

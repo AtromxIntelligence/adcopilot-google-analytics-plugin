@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-google-analytics-plugin",
-  "description": "AdCopilot for Google Analytics (GA4) in Claude Code: reports, key events, attribution and setup for your GA4 properties, with every change proposed first and applied only on your yes.",
+  "description": "AdCopilot for Google Analytics (GA4) in Claude Code: reports, key events, attribution and setup for your GA4 properties, with every change proposed first.",
   "owner": {
     "name": "Atromx Intelligence",
     "url": "https://adcopilot.cloud"
